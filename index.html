@@ -1,12 +1,100 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jiali Su</title>
+    <title>给宝贝的道歉信 💖</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 400px;
+            text-align: center;
+        }
+        .heart {
+            font-size: 50px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        .btn {
+            background: linear-gradient(45deg, #FF6B6B, #FF8E8E);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 25px;
+            margin: 10px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        .message {
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 20px 0;
+            color: #333;
+        }
+    </style>
 </head>
 <body>
-    <h1>Jiali Su的个人主页</h1>
-    <h1>Hello</h1>
+    <div class="container">
+        <div class="heart">💖</div>
+        <h1>亲爱的，对不起！</h1>
+
+        <div class="message">
+            <p>我知道我惹你生气了...</p>
+            <p>这是我的不对 😔</p>
+            <p>你对我真的很重要！</p>
+            <p>原谅我好吗？ 🌸</p>
+        </div>
+
+        <button class="btn" onclick="showResponse('forgive')">原谅你啦 💕</button>
+        <button class="btn" onclick="showResponse('more')">再想想 🤔</button>
+
+        <div id="response" style="margin-top: 20px;"></div>
+    </div>
+
+    <script>
+        function showResponse(type) {
+            const responseDiv = document.getElementById('response');
+
+            if (type === 'forgive') {
+                responseDiv.innerHTML = `
+                    <h3>🎉 谢谢你宝贝！</h3>
+                    <p>我太开心了！</p>
+                    <p>我会好好珍惜你的！ 💝</p>
+                    <div style="font-size: 30px;">💖🎀🌟</div>
+                `;
+            } else {
+                const messages = [
+                    "我会一直等你原谅我 🌹",
+                    "你值得所有的温柔 ✨",
+                    "我的心里只有你 💘",
+                    "没有你，我的世界都不完整 🌈"
+                ];
+                const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                responseDiv.innerHTML = `<p style="color: #FF6B6B; font-size: 18px;">${randomMsg}</p>`;
+            }
+        }
+    </script>
 </body>
 </html>
